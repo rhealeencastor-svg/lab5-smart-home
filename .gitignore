@@ -1,0 +1,14 @@
+.pio/
+.vscode/
+.DS_Store
+
+managed_components/
+sdkconfig.*WROOM*
+
+# Local builds and private settings
+build/
+.env
+.env.*
+secrets.h
+*.log
+__pycache__/

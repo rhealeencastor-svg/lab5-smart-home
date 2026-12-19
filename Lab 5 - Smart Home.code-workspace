@@ -1,0 +1,239 @@
+{
+  "folders": [
+    {
+      "name": "Breadboard 1 - WROOM Smart Plug",
+      "path": "Breadboard-1-WROOM-Smart-Plug"
+    },
+    {
+      "name": "Breadboard 2 - WROOM OLED Multisensor",
+      "path": "Breadboard-2-WROOM-OLED-Multisensor"
+    },
+    {
+      "name": "Lab 5",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "window.title": "Lab 5 - Smart Home | ${activeEditorShort}",
+    "files.exclude": {
+      "**/.pio": true,
+      "**/managed_components": true,
+      "Breadboard-1-WROOM-Smart-Plug": true,
+      "Breadboard-2-WROOM-OLED-Multisensor": true,
+      "**/sdkconfig.*WROOM*": true
+    },
+    "C_Cpp.default.configurationProvider": "platformio.platformio-ide",
+    "files.associations": {
+      "*.h": "c"
+    },
+    "git.openRepositoryInParentFolders": "always"
+  },
+  "extensions": {
+    "recommendations": [
+      "platformio.platformio-ide",
+      "ms-vscode.cpptools"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Lab 5 - Build both boards",
+        "dependsOrder": "sequence",
+        "dependsOn": [
+          "Lab 5 BB1 - Build",
+          "Lab 5 BB2 - Build"
+        ],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Lab 5 - Run offline checks",
+        "type": "process",
+        "command": "sh",
+        "args": [
+          "tests/run.sh"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Lab 5}"
+        },
+        "group": "test",
+        "problemMatcher": []
+      },
+      {
+        "label": "Lab 5 - List USB ports",
+        "type": "process",
+        "command": "pio",
+        "osx": {
+          "command": "${env:HOME}/.platformio/penv/bin/pio"
+        },
+        "windows": {
+          "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\pio.exe"
+        },
+        "args": [
+          "device",
+          "list"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Lab 5}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Lab 5 BB1 - Build",
+        "type": "process",
+        "command": "pio",
+        "args": [
+          "run"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 1 - WROOM Smart Plug}"
+        },
+        "problemMatcher": "$gcc",
+        "osx": {
+          "command": "${env:HOME}/.platformio/penv/bin/pio"
+        },
+        "windows": {
+          "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\pio.exe"
+        },
+        "group": "build"
+      },
+      {
+        "label": "Lab 5 BB1 - Monitor",
+        "type": "process",
+        "command": "pio",
+        "args": [
+          "device",
+          "monitor",
+          "--baud",
+          "115200",
+          "--port",
+          "${input:port1}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 1 - WROOM Smart Plug}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "panel": "dedicated",
+          "reveal": "always"
+        },
+        "osx": {
+          "command": "${env:HOME}/.platformio/penv/bin/pio"
+        },
+        "windows": {
+          "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\pio.exe"
+        }
+      },
+      {
+        "label": "Lab 5 BB1 - Upload and monitor",
+        "type": "process",
+        "command": "pio",
+        "args": [
+          "run",
+          "-t",
+          "upload",
+          "-t",
+          "monitor",
+          "--port",
+          "${input:port1}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 1 - WROOM Smart Plug}"
+        },
+        "problemMatcher": [],
+        "osx": {
+          "command": "${env:HOME}/.platformio/penv/bin/pio"
+        },
+        "windows": {
+          "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\pio.exe"
+        }
+      },
+      {
+        "label": "Lab 5 BB2 - Build",
+        "type": "process",
+        "command": "pio",
+        "args": [
+          "run"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 2 - WROOM OLED Multisensor}"
+        },
+        "problemMatcher": "$gcc",
+        "osx": {
+          "command": "${env:HOME}/.platformio/penv/bin/pio"
+        },
+        "windows": {
+          "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\pio.exe"
+        },
+        "group": "build"
+      },
+      {
+        "label": "Lab 5 BB2 - Monitor",
+        "type": "process",
+        "command": "pio",
+        "args": [
+          "device",
+          "monitor",
+          "--baud",
+          "115200",
+          "--port",
+          "${input:port2}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 2 - WROOM OLED Multisensor}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "panel": "dedicated",
+          "reveal": "always"
+        },
+        "osx": {
+          "command": "${env:HOME}/.platformio/penv/bin/pio"
+        },
+        "windows": {
+          "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\pio.exe"
+        }
+      },
+      {
+        "label": "Lab 5 BB2 - Upload and monitor",
+        "type": "process",
+        "command": "pio",
+        "args": [
+          "run",
+          "-t",
+          "upload",
+          "-t",
+          "monitor",
+          "--port",
+          "${input:port2}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 2 - WROOM OLED Multisensor}"
+        },
+        "problemMatcher": [],
+        "osx": {
+          "command": "${env:HOME}/.platformio/penv/bin/pio"
+        },
+        "windows": {
+          "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\pio.exe"
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "id": "port1",
+        "type": "promptString",
+        "description": "Enter the USB port for BB1 (smart plug) from Lab 5 - List USB ports"
+      },
+      {
+        "id": "port2",
+        "type": "promptString",
+        "description": "Enter the USB port for BB2 (multisensor) from Lab 5 - List USB ports"
+      }
+    ]
+  }
+}
